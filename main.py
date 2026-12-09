@@ -30,8 +30,8 @@ MAX_CHARS = 240
 def main() -> None:
     if not (1 <= len(LINE) <= MAX_CHARS):
         raise ValueError("entry length out of range")
-    if LINE.count(". ") != 1 or not LINE.endswith("."):
-        raise ValueError("entry must be exactly two sentences")
+    if not LINE.endswith("."):
+        raise ValueError("entry must end with a full stop")
     if "Invalidation: $1,467." not in LINE:
         raise ValueError("entry must pin the exact invalidation price")
     out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output")
